@@ -101,6 +101,7 @@
             transition: transform 0.7s cubic-bezier(0.22,1,0.36,1),
                         filter 0.5s ease;
         }
+        .g-photo picture { display: block; height: 100%; }
         .g-photo:hover img {
             transform: scale(1.04);
             filter: contrast(1.06) saturate(0.96) sepia(0.03);
@@ -333,7 +334,14 @@
         </figure>
 
         <figure class="g-photo g-span-2 reveal">
-            <img style="aspect-ratio:3/2" src="/images/gallery/sessions/session-06.jpg" alt="The cart, in the field.">
+            <picture>
+                <source type="image/webp" sizes="(max-width: 480px) 100vw, 67vw"
+                    srcset="/images/gallery/events/aara-matcha-handoff-800.webp 800w, /images/gallery/events/aara-matcha-handoff-1600.webp 1600w">
+                <img style="aspect-ratio:3/2" sizes="(max-width: 480px) 100vw, 67vw"
+                    srcset="/images/gallery/events/aara-matcha-handoff-800.jpg 800w, /images/gallery/events/aara-matcha-handoff-1600.jpg 1600w"
+                    src="/images/gallery/events/aara-matcha-handoff-1600.jpg" loading="lazy"
+                    alt="A gloved hand passes an iced matcha into a guest's open palm against a dark wall.">
+            </picture>
         </figure>
         <figure class="g-photo portrait reveal">
             <img src="/images/gallery/sessions/session-07.jpg" alt="From ABJ to ATL.">
