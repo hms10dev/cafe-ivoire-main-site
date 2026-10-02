@@ -13,7 +13,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7" />
+    <link rel="stylesheet" href="/style.css?v=8" />
 </head>
 
 <body>
@@ -141,6 +141,18 @@
             branding. Tell us what you're planning and we'll put a proposal together.</p>
     </section>
 
+    <!-- Selected work (cards rendered from /activations.js) -->
+    <section class="activations-section" id="work">
+        <div class="activations-inner">
+            <span class="section-label">Selected work</span>
+            <h2 class="activations-heading">Brand activations</h2>
+            <div class="activations-list" id="activationsList"></div>
+            <p class="activations-cta">
+                Planning an activation in Atlanta? <a href="/book.html?type=activation">Tell me about the space. →</a>
+            </p>
+        </div>
+    </section>
+
     <!-- Partners -->
     <section class="partners-section">
         <div class="partners-inner">
@@ -187,6 +199,7 @@
         </div>
     </footer>
 
+    <script src="/activations.js?v=1"></script>
     <script>
         // Hamburger menu toggle
         const hamburger = document.querySelector('.hamburger');

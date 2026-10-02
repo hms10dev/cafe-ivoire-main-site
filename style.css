@@ -1971,3 +1971,125 @@ h1 {
     font-size: 1rem;
     margin: -1rem 0 2rem;
 }
+
+/* ================================================================
+   SELECTED WORK — activation cards rendered from /activations.js
+   ================================================================ */
+
+.activations-section {
+    padding: 6rem 2rem;
+    background: white;
+}
+
+.activations-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.activations-heading {
+    font-family: 'Lora', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--deep-brown);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.activations-list {
+    display: grid;
+    gap: 5rem;
+}
+
+.activation-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas:
+        "hero   text"
+        "thumbs text";
+    gap: 1rem 3.5rem;
+    align-items: start;
+}
+
+.activation-hero   { grid-area: hero; }
+.activation-thumbs { grid-area: thumbs; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.activation-text   { grid-area: text; align-self: center; }
+
+.activation-card picture,
+.activation-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.activation-card img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.activation-meta {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    line-height: 1.8;
+    color: var(--terracotta);
+    margin-bottom: 1.25rem;
+}
+
+.activation-blurb {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: var(--charcoal);
+    margin-bottom: 1.75rem;
+}
+
+.activation-stats {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--deep-brown);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(212, 165, 116, 0.4);
+}
+
+.activations-cta {
+    margin-top: 4rem;
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--sage);
+}
+
+.activations-cta a {
+    color: var(--deep-brown);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    white-space: nowrap;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.activations-cta a:hover {
+    color: var(--terracotta);
+    border-color: var(--terracotta);
+}
+
+@media (max-width: 899px) {
+    .activation-card {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "hero"
+            "text"
+            "thumbs";
+        gap: 1.75rem;
+    }
+
+    .activation-thumbs { gap: 0.75rem; }
+}
+
+@media (max-width: 768px) {
+    .activations-section {
+        padding: 4.5rem 1.5rem;
+    }
+}
