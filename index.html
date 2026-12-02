@@ -1,468 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Café Ivoire – Sahelian Coffee Catering in Atlanta</title>
-    <meta name="description"
-        content="Café Ivoire is a Sahelian coffee company in Atlanta offering mobile espresso and cold brew bars for private events and brand activations. Now seeking a café residency.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
-        rel="stylesheet">
-    <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link rel="stylesheet" href="/style.css?v=7" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Ivoire · Coffee for gatherings in Atlanta</title>
+  <meta name="description" content="A mobile café from the Sahel, poured in the South. Espresso, matcha, cold brew and beignets for weddings, henna nights, brand activations and gatherings across Atlanta.">
+  <link rel="canonical" href="https://cafeivoire.co/">
+  <meta name="theme-color" content="#F4EEE3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Café Ivoire">
+  <meta property="og:title" content="Café Ivoire · Coffee for gatherings in Atlanta">
+  <meta property="og:description" content="A mobile café from the Sahel, poured in the South. Espresso, matcha, cold brew and beignets for weddings, henna nights, brand activations and gatherings across Atlanta.">
+  <meta property="og:url" content="https://cafeivoire.co/">
+  <meta property="og:image" content="https://cafeivoire.co/brand/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/brand/icons/icon-512.png">
+  <link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ALTNadrey-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="/style.css?v=2026">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4P3YVY3S8E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4P3YVY3S8E');
+  </script>
 </head>
-
 <body>
-
-    <!-- Navigation -->
-    <nav class="main-nav" id="mainNav">
-        <div class="nav-container">
-            <a href="/" class="logo-link">café ivoire</a>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/menu.html">Menu</a></li>
-                <li><a href="/gallery.html">Gallery</a></li>
-                <li><a href="/pricing.html">Pricing</a></li>
-                <li><a href="/activations.html">Activations</a></li>
-                <li><a href="/residency.html">Residency</a></li>
-                <li><a href="/book.html">Book Us</a></li>
-            </ul>
-        </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Café Ivoire, home">
+      <span class="brand-lockup"><img src="/brand/logos/cafe-ivoire-horizontal-espresso.svg" alt="Café Ivoire" width="1428" height="317"></span>
+      <span class="brand-mark"><img src="/brand/logos/cafe-ivoire-elephant-espresso.svg" alt="Café Ivoire" width="665" height="518"></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/menu.html">Menu</a>
+      <a href="/gatherings.html">Gatherings</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/gallery.html">Gallery</a>
+      <a href="/book.html" class="nav-inquire">Inquire</a>
     </nav>
+  </div>
+</header>
+<main id="main">
 
-    <!-- Hero -->
-    <section class="hero" id="hero">
-        <canvas id="particleCanvas" class="particle-canvas"></canvas>
-        <div class="hero-content">
-            <img src="/images/logo.png" alt="Café Ivoire Logo"
-                class="hero-enter"
-                style="width:200px;height:200px;margin-bottom:2.5rem;animation-delay:0ms">
-            <h1 class="hero-enter" style="animation-delay:300ms">Sahelian Coffee Catering in Atlanta</h1>
-            <p class="tagline hero-enter" style="animation-delay:550ms">Coffee, comfort, and Côte d'Ivoire: brought straight to your event.</p>
-            <p class="hero-body hero-enter" style="animation-delay:800ms">
-                Café Ivoire is a mobile Sahelian café serving specialty espresso, matcha, cold brew, and beignets
-                with West African warmth. We pour at private events and brand activations across Atlanta, and
-                we're looking for a place to call home.
-            </p>
-            <div class="hero-buttons hero-enter" style="animation-delay:1100ms">
-                <a href="/book.html" class="cta-button primary">Book Your Event</a>
-                <a href="/residency.html" class="cta-button secondary">Host Our Residency</a>
-            </div>
-        </div>
-        <div class="scroll-indicator hero-enter" style="animation-delay:1700ms">Where the Sahel meets the South</div>
-    </section>
-
-    <!-- What We Do -->
-    <section class="what-we-do">
-        <div class="story-content">
-            <span class="section-label reveal">How We Work With You</span>
-        </div>
-        <div class="services-grid reveal-stagger">
-            <div class="service-item">
-                <h3>Private Events</h3>
-                <p>Weddings, walimas, showers, henna nights, birthdays, and offsites. A full-service coffee bar with
-                    up to three signature drinks chosen by you. We only take a few each month, so every one gets our
-                    full attention.</p>
-                <a href="/book.html?type=private-event" class="service-link">Book a private event →</a>
-            </div>
-            <div class="service-item">
-                <h3>Brand Activations</h3>
-                <p>Product launches, store openings, campus and corporate activations. Custom drink names, branded
-                    cups and signage, and a cart that gives people a reason to stop and stay.</p>
-                <a href="/activations.html" class="service-link">Plan an activation →</a>
-            </div>
-            <div class="service-item">
-                <h3>Café Residency</h3>
-                <p>A recurring Café Ivoire corner inside your space. We bring the bar, the drinks, and the people.
-                    You bring the room.</p>
-                <a href="/residency.html" class="service-link">Learn more →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Photo Strip -->
-    <section class="photo-strip" aria-label="Café Ivoire in action">
-        <div class="photo-strip-track reveal-stagger">
-            <img src="/images/gallery/sessions/drink-doussou-2.jpg" alt="Doussou Banani, avec glace" loading="lazy">
-            <img src="/images/gallery/sessions/session-07.jpg" alt="The Café Ivoire cart" loading="lazy">
-            <img src="/images/gallery/sessions/drink-matcha-1.jpg" alt="Matcha Mandé" loading="lazy">
-            <img src="/images/gallery/sessions/session-10.jpg" alt="Guests sharing drinks on the Beltline" loading="lazy">
-            <img src="/images/gallery/sessions/drink-bissap.jpg" alt="Bissap Spritz" loading="lazy">
-        </div>
-        <a href="/gallery.html" class="photo-strip-link">See the gallery →</a>
-    </section>
-
-    <!-- Signature Drinks -->
-    <section class="signature-section">
-        <div class="story-content">
-            <span class="section-label reveal">Signature Sahelian Drinks</span>
-        </div>
-        <div class="signature-grid reveal-stagger">
-            <div class="signature-item">
-                <h3>Doussou Banani</h3>
-                <p>Our plantain latte — house plantain syrup, smooth espresso, warm nostalgia. The one people ask about.</p>
-            </div>
-            <div class="signature-item">
-                <h3>Matcha Mandé</h3>
-                <p>Matcha meets Mandé flavors — subtle nuttiness with a hint of tropical plantain sweetness.</p>
-            </div>
-            <div class="signature-item">
-                <h3>La Minimaliste</h3>
-                <p>Pure matcha, lightly sweetened. Clean and elegant. Nothing extra.</p>
-            </div>
-            <div class="signature-item">
-                <h3>Doucement Cold Brew</h3>
-                <p>Slow-steeped overnight, poured over ice. Smooth, unhurried, exactly what the name says.</p>
-            </div>
-            <div class="signature-item">
-                <h3>Bissap Spritz</h3>
-                <p>Deep red hibiscus, kissed with citrus and sparkle. Vibrant, refreshing, caffeine-free.</p>
-            </div>
-            <div class="signature-item">
-                <h3>Mama T's Beignets</h3>
-                <p>Comfy bites of heaven dusted with sucre. Soft, warm, cloudlike — just like our aunties made.</p>
-            </div>
-        </div>
-        <p class="signature-note reveal">Every drink carries a memory from home — crafted with plantains, vanilla, butter,
-            strawberry purée, and Sahelian warmth.</p>
-    </section>
-
-    <!-- Residency -->
-    <section class="sessions-section" id="residency">
-        <div class="sessions-inner">
-            <span class="section-label reveal">Now Seeking a Residency</span>
-            <h2 class="sessions-heading reveal">Looking for a home base.</h2>
-            <p class="sessions-body reveal">
-                We're looking for a residency: a recurring spot inside a space that already has its people.
-                A bookstore, gallery, gym, coworking space, studio, or community hub that wants a café corner
-                without building one.
-            </p>
-            <div class="residency-grid reveal-stagger">
-                <div class="residency-item">
-                    <h3>What we bring</h3>
-                    <ul>
-                        <li>A licensed, health-compliant mobile coffee bar</li>
-                        <li>Espresso or cold brew on tap, matcha, and beignets</li>
-                        <li>Our own staff, setup, and breakdown</li>
-                        <li>A community that follows the cart</li>
-                    </ul>
-                </div>
-                <div class="residency-item">
-                    <h3>What we're looking for</h3>
-                    <ul>
-                        <li>A recurring slot: weekly, weekends, or a set season</li>
-                        <li>A small footprint with access to power</li>
-                        <li>A space in Metro Atlanta with steady foot traffic</li>
-                        <li>A partner who cares about the people who walk in</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="sessions-tags reveal-stagger">
-                <span class="session-tag">Roswell · Bookstore</span>
-                <span class="session-tag">Atlanta Beltline · Patagonia</span>
-                <span class="session-tag">Decatur · Masjid</span>
-            </div>
-            <div class="sessions-cta reveal">
-                <p class="sessions-cta-text">Have a space that could use a café corner?</p>
-                <a href="/book.html?type=residency" class="cta-button sessions-btn">Talk Residency With Us</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Partners -->
-    <section class="partners-section">
-        <div class="partners-inner">
-            <span class="partners-label reveal">Poured at</span>
-            <div class="partners-logos reveal-stagger">
-                <div class="partner-logo">
-                    <img src="/images/partners/patagonia.png" alt="Patagonia"
-                        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                    <span class="partner-name-fallback" style="display:none">Patagonia</span>
-                </div>
-                <div class="partner-logo">
-                    <img src="/images/partners/a-better-today.png" alt="A Better Today Books &amp; Boutique"
-                        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                    <span class="partner-name-fallback" style="display:none">A Better Today Books &amp; Boutique</span>
-                </div>
-                <div class="partner-logo">
-                    <img src="/images/partners/crunch-fitness.webp" alt="Crunch Fitness"
-                        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                    <span class="partner-name-fallback" style="display:none">Crunch Fitness</span>
-                </div>
-                <div class="partner-logo">
-                    <img src="/images/partners/aara.png" alt="AARA"
-                        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                    <span class="partner-name-fallback" style="display:none">AARA</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Who It's For -->
-    <section class="who-section">
-        <div class="story-content">
-            <span class="section-label reveal">Built for Moments That Matter</span>
-        </div>
-        <div class="events-list">
-            <ul class="reveal-stagger">
-                <li>Weddings &amp; Walimas</li>
-                <li>Bridal showers, henna nights, engagement parties</li>
-                <li>Private celebrations &amp; milestone birthdays</li>
-                <li>Brand activations, launches &amp; store openings</li>
-                <li>Corporate events, offsites &amp; campus activations</li>
-            </ul>
-            <p class="location-note reveal">Based in Atlanta, serving Metro Atlanta and surrounding areas.</p>
-        </div>
-    </section>
-
-    <!-- Our Story -->
-    <section class="story-section">
-        <div class="story-content" data-story-block>
-            <span class="section-label story-line">Where the Sahel Meets the South</span>
-            <div class="story-text">
-                <span class="story-line">Café Ivoire is a love letter to the Sahel and the South.</span>
-                <span class="story-line">To plantains roasting in our mothers' kitchens.</span>
-                <span class="story-line">To attaya poured slowly in small glasses.</span>
-                <span class="story-line">To long conversations that stretch from Abidjan to Atlanta.</span>
-            </div>
-            <div class="story-text" style="margin-top:2.5rem">
-                <span class="story-line">We built this coffee company to make those memories portable — a mobile third space with espresso, matcha, beignets, and a lot of stubborn auntie love.</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Values -->
-    <section class="values-section">
-        <div class="story-content">
-            <span class="section-label reveal">What We're Building</span>
-            <p class="story-text reveal" style="margin-bottom:4rem">
-                From cart to café, we're growing slowly, intentionally. Right now that means private events, brand
-                activations, and finding the right residency to grow into.
-            </p>
-        </div>
-        <div class="values-grid reveal-stagger">
-            <div class="value-item">
-                <svg class="value-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-                <h3 class="value-title">Diaspora-Driven</h3>
-                <p class="value-description">Every drink is rooted in West African heritage — never borrowed, always remembered.</p>
-            </div>
-            <div class="value-item">
-                <svg class="value-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-                <h3 class="value-title">Community-Centered</h3>
-                <p class="value-description">A platform for Black and African artisans, makers, and storytellers to thrive.</p>
-            </div>
-            <div class="value-item">
-                <svg class="value-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v6m0 0L9 5m3 3l3-3"></path>
-                    <path d="M12 22v-6m0 0l-3 3m3-3l3 3"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <h3 class="value-title">Built to Last</h3>
-                <p class="value-description">Growing with intention, not speed. From cart to café, one step at a time.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Strip -->
-    <section class="cta-strip reveal">
-        <h2>Ready to bring Sahelian coffee to your event?</h2>
-        <p>Private event or brand activation, tell us your date, guest count, and vision.</p>
-        <div class="hero-buttons">
-            <a href="/book.html" class="cta-button">Book Your Event</a>
-            <a href="/residency.html" class="cta-button secondary">Host Our Residency</a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="/">Home</a>
-                <a href="/menu.html">Menu</a>
-                <a href="/gallery.html">Gallery</a>
-                <a href="/pricing.html">Pricing</a>
-                <a href="/activations.html">Activations</a>
-                <a href="/residency.html">Residency</a>
-                <a href="/book.html">Book Us</a>
-            </div>
-            <div class="social-links">
-                <a href="https://instagram.com/cafe_ivoire" target="_blank">Instagram</a>
-                <a href="https://tiktok.com/@cafe_ivoire" target="_blank">TikTok</a>
-                <a href="https://beacons.ai/cafe_ivoire" target="_blank">Links</a>
-            </div>
-            <p class="footer-contact"><a href="tel:+14049812631">(404) 981-2631</a> · <a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></p>
-            <p>Café Ivoire — A space for stories, sipped slowly.</p>
-        </div>
-    </footer>
-
-    <!-- Sticky CTA -->
-    <div class="sticky-cta" id="stickyCta">
-        <p>Ready to book your event?</p>
-        <a href="/book.html" class="cta-button">Book Now</a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow rise rise-1">Café Ivoire &nbsp;·&nbsp; Atlanta</span>
+      <h1 class="rise rise-2"><span class="nowrap">From the Sahel.</span> Served in the South.</h1>
+      <p class="lede rise rise-3">A mobile café for weddings, henna nights and the gatherings in between. Espresso, matcha, cold brew and beignets, built on plantain and poured with care.</p>
+      <a class="link link--accent rise rise-4" href="/book.html?type=private-event">Inquire about a gathering</a>
+      <!-- TODO pause notice: remove this line when the Tally form reopens. -->
+      <p class="notice small muted rise rise-4">Bookings are paused while we rest. Email us about future dates and we will write back as soon as the cart is out again.</p>
     </div>
+    <div class="hero-photo rise rise-3" data-parallax>
+      <!-- TODO photo: hero-product-still. Replace with a tall, calm single-cup shot on ivory or stone, 4:5, no faces. Current: krog-latte-brick. -->
+      <picture>
+        <source type="image/webp" srcset="/images/gallery/events/krog-latte-brick-800.webp 800w, /images/gallery/events/krog-latte-brick-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 100vw">
+        <img src="/images/gallery/events/krog-latte-brick-1600.jpg" srcset="/images/gallery/events/krog-latte-brick-800.jpg 800w, /images/gallery/events/krog-latte-brick-1600.jpg 1600w" sizes="(min-width: 900px) 40vw, 100vw" width="1600" height="2400" alt="An iced latte with the Café Ivoire elephant sticker on a sunlit brick ledge." fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // ── Hamburger ───────────────────────────────────────────
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks  = document.querySelector('.nav-links');
+<section class="section rule-top" aria-labelledby="drinks-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Signature drinks</span>
+      <h2 id="drinks-h">Three drinks people ask for by name.</h2>
+    </div>
+    <div class="grid grid-3 drinks">
+      <div class="drink reveal">
+        <span class="idx">01</span>
+        <h3>Doussou Banani</h3>
+        <p>Plantain latte. House plantain syrup, a double shot, steamed oat milk. It tastes like alloco frying in the next room.</p>
+      </div>
+      <div class="drink reveal">
+        <span class="idx">02</span>
+        <h3>Matcha Mandé</h3>
+        <p>Ceremonial matcha with plantain underneath. The best seller at every gathering we have poured.</p>
+      </div>
+      <div class="drink reveal">
+        <span class="idx">03</span>
+        <h3>Bissap Spritz</h3>
+        <p>Hibiscus, citrus, bubbles. Deep red, no caffeine, and the first thing gone on a hot day.</p>
+      </div>
+    </div>
+    <div class="drink-note reveal">
+      <h3>Alloco Cloud</h3>
+      <p>Our plantain cold foam. Add it to anything cold. Most people do. &nbsp; <a class="link" href="/menu.html">Full menu</a></p>
+    </div>
+  </div>
+</section>
 
-        function openMenu() {
-            hamburger.classList.add('active');
-            navLinks.classList.add('active');
-            nav.classList.add('menu-open');
-        }
-        function closeMenu() {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            nav.classList.remove('menu-open');
-        }
+<section class="section" aria-label="Photographs from recent gatherings">
+  <div class="wrap">
+    <div class="band">
+      <figure class="photo reveal-img">
+  <!-- TODO photo: band-01 wide scene, 3:2 -->
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/krog-table-matcha-boxes-800.webp 800w, /images/gallery/events/krog-table-matcha-boxes-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 100vw">
+    <img src="/images/gallery/events/krog-table-matcha-boxes-1600.jpg" srcset="/images/gallery/events/krog-table-matcha-boxes-800.jpg 800w, /images/gallery/events/krog-table-matcha-boxes-1600.jpg 1600w" sizes="(min-width: 720px) 50vw, 100vw" width="1600" height="900" alt="Two iced matchas and a stamped kraft box beside a leather handbag on a sunny café table." loading="lazy" decoding="async">
+  </picture>
+</figure>
+      <figure class="photo reveal-img">
+  <!-- TODO photo: band-02 portrait detail -->
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/aara-foam-pour-800.webp 800w, /images/gallery/events/aara-foam-pour-1600.webp 1600w" sizes="(min-width: 720px) 25vw, 50vw">
+    <img src="/images/gallery/events/aara-foam-pour-1600.jpg" srcset="/images/gallery/events/aara-foam-pour-800.jpg 800w, /images/gallery/events/aara-foam-pour-1600.jpg 1600w" sizes="(min-width: 720px) 25vw, 50vw" width="1600" height="2400" alt="Gloved hands pour cold foam from a jug onto an iced matcha beside the gold tap." loading="lazy" decoding="async">
+  </picture>
+</figure>
+      <figure class="photo reveal-img">
+  <!-- TODO photo: band-03 portrait handoff -->
+  <img src="/images/gallery/events/beltline-latte-handoff-1080.jpg" width="1080" height="1350" alt="Black-gloved hands hold out an iced latte with the Café Ivoire elephant sticker." loading="lazy" decoding="async">
+</figure>
+    </div>
+  </div>
+</section>
 
-        hamburger.addEventListener('click', () => {
-            nav.classList.contains('menu-open') ? closeMenu() : openMenu();
-        });
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu();
-        });
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
+<section class="section rule-top" aria-labelledby="gath-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Gatherings</span>
+      <h2 id="gath-h">What we pour for.</h2>
+    </div>
+    <div class="index">
+      <div class="index-row reveal">
+        <span class="idx">01</span>
+        <h3>Weddings and walimas</h3>
+        <p>A coffee bar for the long middle of the night, after the plates and before the last song.</p>
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">02</span>
+        <h3>Henna nights and showers</h3>
+        <p>Close rooms, good light, a lot of photos. We bring the drinks and stay out of the frame.</p>
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">03</span>
+        <h3>Curated gatherings</h3>
+        <p>Book clubs, listening sessions, Sunday brunch, iftar. Anything where people stay a while.</p>
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">04</span>
+        <h3>Brand activations</h3>
+        <p>Launches, openings, campus days. A line at the cart and your name on the cup.</p>
+      </div>
+    </div>
+    <p style="margin-top:2.5rem"><a class="link" href="/gatherings.html">How a gathering works</a></p>
+  </div>
+</section>
 
-        // ── Fuzzy particle system ───────────────────────────────
-        (function () {
-            const canvas = document.getElementById('particleCanvas');
-            const ctx    = canvas.getContext('2d');
+<section class="section rule-top" aria-labelledby="story-h">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="eyebrow">From ABJ to ATL</span>
+      <h2 id="story-h">Raised here. Rooted there.</h2>
+      <div class="prose" style="margin-top:1.5rem">
+        <p class="muted">Café Ivoire started in a garage in Smyrna with a vintage Nuova Simonelli and a plantain syrup we learned at home. The cart carries Abidjan and Atlanta at once: the patience of attaya, the warmth of a Southern porch, and a Sahelian sweetness people recognize before they can name it.</p>
+        <p class="muted">We take a few gatherings a month, on purpose, so each one gets the whole of us.</p>
+      </div>
+    </div>
+    <figure class="photo ratio-45 reveal-img">
+  <!-- TODO photo: story portrait, the cart or the founder at work -->
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/books-cart-medallion-800.webp 800w, /images/gallery/events/books-cart-medallion-1600.webp 1600w" sizes="(min-width: 900px) 60vw, 100vw">
+    <img src="/images/gallery/events/books-cart-medallion-1600.jpg" srcset="/images/gallery/events/books-cart-medallion-800.jpg 800w, /images/gallery/events/books-cart-medallion-1600.jpg 1600w" sizes="(min-width: 900px) 60vw, 100vw" width="1600" height="2400" alt="The carved wooden Café Ivoire elephant medallion, reading From ABJ to ATL, on the front of the cart." loading="lazy" decoding="async">
+  </picture>
+</figure>
+  </div>
+</section>
 
-            const COLORS = [
-                [198, 123, 92],   // terracotta
-                [212, 165, 116],  // gold
-                [74,  52,  40],   // deep brown
-                [155, 139, 126],  // sage
-            ];
+<section class="section panel" aria-labelledby="res-h">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Residency</span>
+      <h2 id="res-h">Looking for a home base.</h2>
+    </div>
+    <div class="prose">
+      <p class="lede">We are seeking a recurring corner inside a bookstore, gym, studio or coworking space in Metro Atlanta. You bring the room. We bring the bar and the people who follow it.</p>
+      <p><a class="link" href="/gatherings.html#residency">Talk residency with us</a></p>
+    </div>
+  </div>
+</section>
 
-            function resize() {
-                canvas.width  = canvas.offsetWidth;
-                canvas.height = canvas.offsetHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize, { passive: true });
+<section class="section rule-top" aria-labelledby="poured-at">
+  <div class="wrap">
+    <span class="eyebrow" id="poured-at">Poured at</span>
+    <div class="partners reveal">
+      <img src="/images/partners/patagonia.png" alt="Patagonia" width="160" height="40">
+      <img src="/images/partners/a-better-today.png" alt="A Better Today Books and Boutique" width="160" height="40">
+      <img src="/images/partners/crunch-fitness.webp" alt="Crunch Fitness" width="160" height="40">
+      <img src="/images/partners/aara.png" alt="Aara" width="160" height="40">
+    </div>
+  </div>
+</section>
 
-            function makeParticle(startAnywhere) {
-                const r = 18 + Math.random() * 52;
-                return {
-                    x:           Math.random() * canvas.width,
-                    y:           startAnywhere
-                                   ? Math.random() * canvas.height
-                                   : canvas.height + r + Math.random() * 120,
-                    r,
-                    opacity:     0.05 + Math.random() * 0.13,
-                    speed:       0.12 + Math.random() * 0.32,
-                    wobble:      (Math.random() - 0.5) * 0.45,
-                    wobbleFreq:  0.007 + Math.random() * 0.014,
-                    wobblePhase: Math.random() * Math.PI * 2,
-                    color:       COLORS[Math.floor(Math.random() * COLORS.length)],
-                };
-            }
+<section class="section rule-top invite">
+  <div class="wrap">
+    <h2>Tell us about your gathering.</h2>
+    <p class="lede">Date, guest count, and what you have in mind. We reply within two days.</p>
+    <a class="link link--accent" href="/book.html?type=private-event">Inquire</a>
+    <p class="meta"><a href="tel:+14049812631">(404) 981-2631</a> &nbsp;·&nbsp; <a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></p>
+  </div>
+</section>
 
-            const COUNT     = 20;
-            const particles = Array.from({ length: COUNT }, () => makeParticle(true));
-            let   t         = 0;
-
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                t++;
-
-                particles.forEach(p => {
-                    p.y -= p.speed;
-                    p.x += Math.sin(t * p.wobbleFreq + p.wobblePhase) * p.wobble;
-
-                    if (p.y + p.r < 0) {
-                        Object.assign(p, makeParticle(false));
-                    }
-
-                    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-                    const [r, gr, b] = p.color;
-                    g.addColorStop(0,    `rgba(${r},${gr},${b},${p.opacity})`);
-                    g.addColorStop(0.45, `rgba(${r},${gr},${b},${p.opacity * 0.35})`);
-                    g.addColorStop(1,    `rgba(${r},${gr},${b},0)`);
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = g;
-                    ctx.fill();
-                });
-
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
-
-        // ── Scroll reveal ───────────────────────────────────────
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-        document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
-            revealObserver.observe(el);
-        });
-
-        // ── Story line stagger ──────────────────────────────────
-        const storyObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.querySelectorAll('.story-line').forEach((line, i) => {
-                        line.style.transitionDelay = `${i * 180}ms`;
-                        line.classList.add('visible');
-                    });
-                    storyObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-
-        document.querySelectorAll('[data-story-block]').forEach(el => {
-            storyObserver.observe(el);
-        });
-
-        // ── Scroll: nav + sticky CTA + parallax ────────────────
-        const nav        = document.getElementById('mainNav');
-        const hero       = document.getElementById('hero');
-        const heroContent = hero.querySelector('.hero-content');
-        const stickyCta  = document.getElementById('stickyCta');
-
-        window.addEventListener('scroll', () => {
-            const scrollY = window.pageYOffset;
-            nav.classList.toggle('scrolled', scrollY > 60);
-            stickyCta.classList.toggle('visible', hero.getBoundingClientRect().bottom < 0);
-            if (scrollY < window.innerHeight * 1.2) {
-                heroContent.style.transform = `translateY(${scrollY * 0.16}px)`;
-            }
-        }, { passive: true });
-    </script>
-
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-lockup">
+        <img src="/brand/logos/cafe-ivoire-stacked-caps-ivory.svg" alt="Café Ivoire" width="1301" height="718">
+        <p>A mobile café from the Sahel, poured in the South. Smyrna, Georgia, serving greater Atlanta.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Pages</span>
+        <ul>
+          <li><a href="/menu.html">Menu</a></li>
+          <li><a href="/gatherings.html">Gatherings</a></li>
+          <li><a href="/pricing.html">Pricing</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li><a href="/book.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Contact</span>
+        <ul>
+          <li><a href="tel:+14049812631">(404) 981-2631</a></li>
+          <li><a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Follow</span>
+        <ul>
+          <li><a href="https://instagram.com/cafe_ivoire" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://tiktok.com/@cafe_ivoire" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://beacons.ai/cafe_ivoire" target="_blank" rel="noopener">Links</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Cafe Ivoire LLC</span>
+      <span>From ABJ to ATL</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js?v=2026" defer></script>
 </body>
 </html>

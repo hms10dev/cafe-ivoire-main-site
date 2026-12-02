@@ -1,599 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery – Café Ivoire | Atlanta Coffee Catering</title>
-    <meta name="description"
-        content="View photos from Café Ivoire's garage pop-ups, signature drinks, and heritage-driven coffee moments in Atlanta.">
-    <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7" />
-    <style>
-        /* ── Gallery page reset ── */
-        body { background: var(--charcoal); }
-
-        /* ── Nav over dark ── */
-        .main-nav {
-            background: transparent !important;
-            border-bottom: none !important;
-            box-shadow: none !important;
-        }
-        .main-nav.scrolled {
-            background: rgba(44, 36, 32, 0.95) !important;
-            box-shadow: 0 2px 24px rgba(0,0,0,0.3) !important;
-        }
-        .logo-link { color: var(--warm-cream) !important; }
-        .hamburger span { background: var(--warm-cream) !important; }
-        .nav-links a { color: rgba(245,239,230,0.6) !important; }
-        .nav-links a:hover { color: var(--gold) !important; }
-
-        /* ── Cinematic hero ── */
-        .g-hero {
-            position: relative;
-            height: 100vh;
-            min-height: 600px;
-            overflow: hidden;
-        }
-        .g-hero-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: contrast(1.05) saturate(0.85) sepia(0.06);
-        }
-        .g-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(44,36,32,0.1) 0%,
-                rgba(44,36,32,0.0) 40%,
-                rgba(44,36,32,0.6) 100%
-            );
-        }
-        .g-hero-text {
-            position: absolute;
-            bottom: 4rem;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            color: var(--warm-cream);
-            width: 100%;
-            padding: 0 2rem;
-        }
-        .g-hero-label {
-            display: block;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
-            color: rgba(245,239,230,0.6);
-            margin-bottom: 1rem;
-            animation: heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.3s both;
-        }
-        .g-hero-heading {
-            font-family: 'Lora', serif;
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            line-height: 1.05;
-            color: var(--warm-cream);
-            animation: heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.6s both;
-        }
-
-        /* ── Global photo styles ── */
-        .g-photo {
-            position: relative;
-            overflow: hidden;
-            margin: 0;
-        }
-        .g-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            filter: contrast(1.04) saturate(0.88) sepia(0.05);
-            transition: transform 0.7s cubic-bezier(0.22,1,0.36,1),
-                        filter 0.5s ease;
-        }
-        .g-photo picture { display: block; height: 100%; }
-        .g-photo:hover img {
-            transform: scale(1.04);
-            filter: contrast(1.06) saturate(0.96) sepia(0.03);
-        }
-        figcaption {
-            font-family: 'Lora', serif;
-            font-style: italic;
-            font-size: 0.78rem;
-            color: var(--sage);
-            margin-top: 0.75rem;
-            letter-spacing: 0.02em;
-            opacity: 0.8;
-        }
-
-        /* ── Editorial grid ── */
-        .g-editorial {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 3px;
-            background: var(--charcoal);
-        }
-
-        .g-photo.portrait img  { aspect-ratio: 3/4; }
-        .g-photo.landscape img { aspect-ratio: 3/2; }
-        .g-photo.square img    { aspect-ratio: 1/1; }
-
-        .g-span-2 { grid-column: span 2; }
-        .g-span-3 { grid-column: span 3; }
-        .g-span-3 img { aspect-ratio: 21/9; max-height: 70vh; }
-
-        /* ── Breathing room ── */
-        .g-spacer {
-            background: var(--charcoal);
-            padding: 5rem 2rem;
-            text-align: center;
-        }
-        .g-spacer-text {
-            font-family: 'Lora', serif;
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
-            font-weight: 400;
-            font-style: italic;
-            color: rgba(245,239,230,0.25);
-            letter-spacing: 0.04em;
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.5;
-        }
-
-        /* ── Scattered / polaroid section ── */
-        .g-scatter {
-            background: var(--deep-brown);
-            padding: 6rem 2rem;
-            overflow: hidden;
-        }
-        .g-scatter-inner {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2.5rem;
-            justify-content: center;
-            align-items: flex-start;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        .g-scatter-label {
-            width: 100%;
-            text-align: center;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
-            color: rgba(212,165,116,0.5);
-            margin-bottom: 1rem;
-        }
-        .g-polaroid {
-            background: white;
-            padding: 10px;
-            padding-bottom: 3rem;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-            width: calc(25% - 2rem);
-            min-width: 180px;
-            max-width: 260px;
-            margin: 0;
-            transition: transform 0.45s cubic-bezier(0.22,1,0.36,1),
-                        box-shadow 0.4s ease;
-        }
-        .g-polaroid img {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            display: block;
-            filter: contrast(1.03) saturate(0.85);
-        }
-        .g-polaroid figcaption {
-            color: var(--charcoal);
-            opacity: 0.55;
-            font-size: 0.72rem;
-            margin-top: 0.6rem;
-            text-align: center;
-        }
-        .g-polaroid:nth-child(2) { transform: rotate(-2.8deg) translateY(12px); }
-        .g-polaroid:nth-child(3) { transform: rotate(1.5deg) translateY(-8px); }
-        .g-polaroid:nth-child(4) { transform: rotate(-1.2deg) translateY(6px); }
-        .g-polaroid:nth-child(5) { transform: rotate(2.4deg) translateY(-14px); }
-        .g-polaroid:nth-child(6) { transform: rotate(-1.8deg) translateY(10px); }
-        .g-polaroid:nth-child(7) { transform: rotate(2deg) translateY(-6px); }
-        .g-polaroid:nth-child(8) { transform: rotate(-2.4deg) translateY(4px); }
-        .g-polaroid picture { display: block; }
-
-        .g-polaroid:hover {
-            transform: rotate(0deg) translateY(-8px) scale(1.04) !important;
-            box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-            z-index: 10;
-        }
-
-        /* ── Full bleed closer ── */
-        .g-fullbleed {
-            position: relative;
-            height: 70vh;
-            min-height: 400px;
-            overflow: hidden;
-        }
-        .g-fullbleed img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
-            filter: contrast(1.04) saturate(0.85) sepia(0.06);
-            transition: transform 8s ease;
-        }
-        .g-fullbleed:hover img {
-            transform: scale(1.04);
-        }
-
-        /* ── CTA ── */
-        .g-cta {
-            background: var(--charcoal);
-            padding: 8rem 2rem;
-            text-align: center;
-            border-top: 1px solid rgba(212,165,116,0.1);
-        }
-        .g-cta h2 {
-            font-family: 'Lora', serif;
-            font-size: clamp(1.75rem, 4vw, 2.75rem);
-            font-weight: 400;
-            color: var(--warm-cream);
-            margin-bottom: 0.75rem;
-        }
-        .g-cta p {
-            color: var(--sage);
-            margin-bottom: 2.5rem;
-            font-size: 1rem;
-        }
-
-        /* ── Footer override ── */
-        footer {
-            background: var(--charcoal);
-            border-top: 1px solid rgba(212,165,116,0.08);
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 768px) {
-            .g-editorial {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .g-span-2 { grid-column: span 2; }
-            .g-span-3 { grid-column: span 2; }
-            .g-span-3 img { aspect-ratio: 4/3; max-height: 50vh; }
-
-            .g-polaroid {
-                width: calc(50% - 1.5rem);
-                max-width: none;
-            }
-            .g-scatter-inner { gap: 1.5rem; }
-
-            .g-fullbleed { height: 50vh; }
-        }
-
-        @media (max-width: 480px) {
-            .g-editorial { grid-template-columns: 1fr; }
-            .g-span-2, .g-span-3 { grid-column: span 1; }
-            .g-span-3 img { aspect-ratio: 3/4; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery · Café Ivoire</title>
+  <meta name="description" content="Photographs from Café Ivoire pop-ups, sessions and gatherings around Atlanta.">
+  <link rel="canonical" href="https://cafeivoire.co/gallery.html">
+  <meta name="theme-color" content="#F4EEE3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Café Ivoire">
+  <meta property="og:title" content="Gallery · Café Ivoire">
+  <meta property="og:description" content="Photographs from Café Ivoire pop-ups, sessions and gatherings around Atlanta.">
+  <meta property="og:url" content="https://cafeivoire.co/gallery.html">
+  <meta property="og:image" content="https://cafeivoire.co/brand/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/brand/icons/icon-512.png">
+  <link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ALTNadrey-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="/style.css?v=2026">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4P3YVY3S8E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4P3YVY3S8E');
+  </script>
 </head>
-
 <body>
-
-    <!-- Navigation -->
-    <nav class="main-nav" id="mainNav">
-        <div class="nav-container">
-            <a href="/" class="logo-link">café ivoire</a>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/menu.html">Menu</a></li>
-                <li><a href="/gallery.html">Gallery</a></li>
-                <li><a href="/pricing.html">Pricing</a></li>
-                <li><a href="/activations.html">Activations</a></li>
-                <li><a href="/residency.html">Residency</a></li>
-                <li><a href="/book.html">Book Us</a></li>
-            </ul>
-        </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Café Ivoire, home">
+      <span class="brand-lockup"><img src="/brand/logos/cafe-ivoire-horizontal-espresso.svg" alt="Café Ivoire" width="1428" height="317"></span>
+      <span class="brand-mark"><img src="/brand/logos/cafe-ivoire-elephant-espresso.svg" alt="Café Ivoire" width="665" height="518"></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/menu.html">Menu</a>
+      <a href="/gatherings.html">Gatherings</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/gallery.html" aria-current="page">Gallery</a>
+      <a href="/book.html" class="nav-inquire">Inquire</a>
     </nav>
+  </div>
+</header>
+<main id="main">
 
-    <!-- Cinematic Hero -->
-    <div class="g-hero">
-        <img class="g-hero-img" src="/images/gallery/sessions/drink-doussou-2.jpg" alt="Doussou Banani — avec glace.">
-        <div class="g-hero-overlay"></div>
-        <div class="g-hero-text">
-            <span class="g-hero-label">Atlanta &nbsp;·&nbsp; 2025</span>
-            <h1 class="g-hero-heading">Sipped slowly.</h1>
-        </div>
+<section class="page-head with-rule">
+  <div class="wrap">
+    <span class="eyebrow rise rise-1">Gallery</span>
+    <h1 class="rise rise-2">Pop-ups, sessions, gatherings.</h1>
+    <p class="lede rise rise-3">Krog Street, the Beltline, a bookstore in Roswell, a gym floor in Marietta. Photographs from the cart.</p>
+  </div>
+</section>
+<section class="section" aria-label="Photographs">
+  <div class="wrap">
+    <!-- TODO photos: replace any item below by swapping the file and alt text; keep is-wide / is-square classes to the matching crop. -->
+    <div class="gallery">
+<figure class="photo reveal-img is-square">
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/krog-bienvenue-chalkboard-800.webp 800w, /images/gallery/events/krog-bienvenue-chalkboard-1600.webp 1600w" sizes="(min-width: 720px) 33vw, 50vw">
+    <img src="/images/gallery/events/krog-bienvenue-chalkboard-1600.jpg" srcset="/images/gallery/events/krog-bienvenue-chalkboard-800.jpg 800w, /images/gallery/events/krog-bienvenue-chalkboard-1600.jpg 1600w" sizes="(min-width: 720px) 33vw, 50vw" width="1600" height="1600" alt="Hand-lettered chalkboard sign reading Bienvenue à Café Ivoire on a brick path." loading="lazy" decoding="async">
+  </picture>
+</figure>
+<figure class="photo reveal-img is-wide">
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/aara-matcha-handoff-800.webp 800w, /images/gallery/events/aara-matcha-handoff-1600.webp 1600w" sizes="(min-width: 720px) 66vw, 100vw">
+    <img src="/images/gallery/events/aara-matcha-handoff-1600.jpg" srcset="/images/gallery/events/aara-matcha-handoff-800.jpg 800w, /images/gallery/events/aara-matcha-handoff-1600.jpg 1600w" sizes="(min-width: 720px) 66vw, 100vw" width="1600" height="1067" alt="A gloved hand passes an iced matcha into a guest&#x27;s open palm against a dark wall." loading="lazy" decoding="async">
+  </picture>
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/sessions/drink-doussou-2.jpg" width="1665" height="2000" alt="Doussou Banani over ice." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/krog-stamped-boxes-800.webp 800w, /images/gallery/events/krog-stamped-boxes-1600.webp 1600w" sizes="(min-width: 720px) 33vw, 50vw">
+    <img src="/images/gallery/events/krog-stamped-boxes-1600.jpg" srcset="/images/gallery/events/krog-stamped-boxes-800.jpg 800w, /images/gallery/events/krog-stamped-boxes-1600.jpg 1600w" sizes="(min-width: 720px) 33vw, 50vw" width="1600" height="2000" alt="A pyramid of kraft takeout boxes stamped with the Café Ivoire elephant." loading="lazy" decoding="async">
+  </picture>
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/sessions/session-07.jpg" width="1080" height="1350" alt="The vintage Nuova Simonelli and the carved elephant medallion on the cart." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/sessions/drink-matcha-1.jpg" width="1927" height="2000" alt="Matcha Mandé." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img is-wide">
+  <img src="/images/gallery/sessions/session-10.jpg" width="1620" height="1080" alt="Three friends at a café table on the Beltline, cups in hand." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/krog-beignets-box-800.webp 800w, /images/gallery/events/krog-beignets-box-1600.webp 1600w" sizes="(min-width: 720px) 33vw, 50vw">
+    <img src="/images/gallery/events/krog-beignets-box-1600.jpg" srcset="/images/gallery/events/krog-beignets-box-800.jpg 800w, /images/gallery/events/krog-beignets-box-1600.jpg 1600w" sizes="(min-width: 720px) 33vw, 50vw" width="1600" height="2400" alt="Two sugared beignets in an open kraft box stamped with the Café Ivoire elephant." loading="lazy" decoding="async">
+  </picture>
+</figure>
+<figure class="photo reveal-img">
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/aara-carnet-fidelite-800.webp 800w, /images/gallery/events/aara-carnet-fidelite-1600.webp 1600w" sizes="(min-width: 720px) 33vw, 50vw">
+    <img src="/images/gallery/events/aara-carnet-fidelite-1600.jpg" srcset="/images/gallery/events/aara-carnet-fidelite-800.jpg 800w, /images/gallery/events/aara-carnet-fidelite-1600.jpg 1600w" sizes="(min-width: 720px) 33vw, 50vw" width="1600" height="2400" alt="Café Ivoire Carnet de Fidélité loyalty cards standing in a wooden holder." loading="lazy" decoding="async">
+  </picture>
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/sessions/drink-bissap.jpg" width="1748" height="2000" alt="Bissap Spritz." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/books-matcha-bar-mat-800.webp 800w, /images/gallery/events/books-matcha-bar-mat-1600.webp 1600w" sizes="(min-width: 720px) 33vw, 50vw">
+    <img src="/images/gallery/events/books-matcha-bar-mat-1600.jpg" srcset="/images/gallery/events/books-matcha-bar-mat-800.jpg 800w, /images/gallery/events/books-matcha-bar-mat-1600.jpg 1600w" sizes="(min-width: 720px) 33vw, 50vw" width="1600" height="2400" alt="A gloved hand sets an iced matcha down on a copper bar mat." loading="lazy" decoding="async">
+  </picture>
+</figure>
+<figure class="photo reveal-img is-wide">
+  <img src="/images/gallery/sessions/session-03.jpg" width="1350" height="1080" alt="Henna at the session." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <picture>
+    <source type="image/webp" srcset="/images/gallery/events/books-iced-coffee-night-800.webp 800w, /images/gallery/events/books-iced-coffee-night-1600.webp 1600w" sizes="(min-width: 720px) 33vw, 50vw">
+    <img src="/images/gallery/events/books-iced-coffee-night-1600.jpg" srcset="/images/gallery/events/books-iced-coffee-night-800.jpg 800w, /images/gallery/events/books-iced-coffee-night-1600.jpg 1600w" sizes="(min-width: 720px) 33vw, 50vw" width="1600" height="2400" alt="An iced coffee with the elephant sticker on a wet wooden counter at night." loading="lazy" decoding="async">
+  </picture>
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/events/beltline-cup-tower-886.jpg" width="886" height="1350" alt="A tall stack of clear cups with the Café Ivoire elephant sticker, held in a black rack." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/sessions/session-04.jpg" width="1080" height="1350" alt="Before the first pour." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/sessions/drink-matcha-2.jpg" width="1594" height="2000" alt="Matcha Mandé glacé." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img">
+  <img src="/images/gallery/events/krog-matcha-bar-mat-988.jpg" width="988" height="1317" alt="An iced matcha latte with the elephant sticker on a rubber bar mat." loading="lazy" decoding="async">
+</figure>
+<figure class="photo reveal-img is-wide">
+  <img src="/images/gallery/sessions/session-02.jpg" width="1350" height="1080" alt="Cups stacked and ready to pour." loading="lazy" decoding="async">
+</figure>
     </div>
+  </div>
+</section>
+<section class="section rule-top invite">
+  <div class="wrap">
+    <h2>Want the cart at yours?</h2>
+    <p class="lede">Tell us the date and the room. We reply within two days.</p>
+    <a class="link link--accent" href="/book.html?type=private-event">Inquire</a>
+    <p class="meta"><a href="tel:+14049812631">(404) 981-2631</a> &nbsp;·&nbsp; <a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></p>
+  </div>
+</section>
 
-    <!-- Editorial Grid — Act I -->
-    <div class="g-editorial">
-
-        <figure class="g-photo g-span-2 reveal">
-            <img style="aspect-ratio:3/2" src="/images/gallery/sessions/drink-matcha-2.jpg" alt="Matcha Mandé Glacé.">
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <img src="/images/gallery/sessions/drink-doussou-1.jpg" alt="Doussou Banani — avec glace.">
-        </figure>
-
-        <figure class="g-photo portrait reveal">
-            <img src="/images/gallery/sessions/drink-matcha-1.jpg" alt="Matcha Mandé.">
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <img src="/images/gallery/sessions/session-02.jpg" alt="Ready to pour.">
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <img src="/images/gallery/sessions/drink-bissap.jpg" alt="Bissap Spritz.">
-        </figure>
-
-        <figure class="g-photo g-span-2 reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, 67vw"
-                    srcset="/images/gallery/events/aara-matcha-handoff-800.webp 800w, /images/gallery/events/aara-matcha-handoff-1600.webp 1600w">
-                <img style="aspect-ratio:3/2" sizes="(max-width: 480px) 100vw, 67vw"
-                    srcset="/images/gallery/events/aara-matcha-handoff-800.jpg 800w, /images/gallery/events/aara-matcha-handoff-1600.jpg 1600w"
-                    src="/images/gallery/events/aara-matcha-handoff-1600.jpg" loading="lazy"
-                    alt="A gloved hand passes an iced matcha into a guest's open palm against a dark wall.">
-            </picture>
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <img src="/images/gallery/sessions/session-07.jpg" alt="From ABJ to ATL.">
-        </figure>
-
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-lockup">
+        <img src="/brand/logos/cafe-ivoire-stacked-caps-ivory.svg" alt="Café Ivoire" width="1301" height="718">
+        <p>A mobile café from the Sahel, poured in the South. Smyrna, Georgia, serving greater Atlanta.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Pages</span>
+        <ul>
+          <li><a href="/menu.html">Menu</a></li>
+          <li><a href="/gatherings.html">Gatherings</a></li>
+          <li><a href="/pricing.html">Pricing</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li><a href="/book.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Contact</span>
+        <ul>
+          <li><a href="tel:+14049812631">(404) 981-2631</a></li>
+          <li><a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Follow</span>
+        <ul>
+          <li><a href="https://instagram.com/cafe_ivoire" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://tiktok.com/@cafe_ivoire" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://beacons.ai/cafe_ivoire" target="_blank" rel="noopener">Links</a></li>
+        </ul>
+      </div>
     </div>
-
-    <!-- Breathing room -->
-    <div class="g-spacer reveal">
-        <p class="g-spacer-text">"From West Roast to East Coast."</p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Cafe Ivoire LLC</span>
+      <span>From ABJ to ATL</span>
     </div>
-
-    <!-- Scattered Polaroids -->
-    <section class="g-scatter">
-        <div class="g-scatter-inner">
-            <span class="g-scatter-label reveal">In the field</span>
-
-            <figure class="g-polaroid reveal">
-                <picture>
-                    <source type="image/webp" sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/krog-bienvenue-chalkboard-800.webp 800w, /images/gallery/events/krog-bienvenue-chalkboard-1600.webp 1600w">
-                    <img sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/krog-bienvenue-chalkboard-800.jpg 800w, /images/gallery/events/krog-bienvenue-chalkboard-1600.jpg 1600w"
-                        src="/images/gallery/events/krog-bienvenue-chalkboard-800.jpg" loading="lazy"
-                        alt="Hand-lettered chalkboard sign reading “Bienvenue à Café Ivoire” on a brick path.">
-                </picture>
-                <figcaption>Bienvenue.</figcaption>
-            </figure>
-            <figure class="g-polaroid reveal">
-                <img src="/images/gallery/sessions/session-03.jpg" alt="Henna at the session.">
-                <figcaption>She came for coffee.</figcaption>
-            </figure>
-            <figure class="g-polaroid reveal">
-                <picture>
-                    <source type="image/webp" sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/beltline-latte-handoff-800.webp 800w, /images/gallery/events/beltline-latte-handoff-1080.webp 1080w">
-                    <img sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/beltline-latte-handoff-800.jpg 800w, /images/gallery/events/beltline-latte-handoff-1080.jpg 1080w"
-                        src="/images/gallery/events/beltline-latte-handoff-800.jpg" loading="lazy"
-                        alt="Black-gloved hands hold out an iced latte with the Café Ivoire elephant sticker.">
-                </picture>
-                <figcaption>Every order, personal.</figcaption>
-            </figure>
-            <figure class="g-polaroid reveal">
-                <img src="/images/gallery/Moments/Popup edited - 3 of 5.png" alt="Cup and box.">
-                <figcaption>Mama T's, still warm.</figcaption>
-            </figure>
-            <figure class="g-polaroid reveal">
-                <picture>
-                    <source type="image/webp" sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/krog-stamped-boxes-800.webp 800w, /images/gallery/events/krog-stamped-boxes-1600.webp 1600w">
-                    <img sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/krog-stamped-boxes-800.jpg 800w, /images/gallery/events/krog-stamped-boxes-1600.jpg 1600w"
-                        src="/images/gallery/events/krog-stamped-boxes-800.jpg" loading="lazy"
-                        alt="A pyramid of kraft takeout boxes stamped with the Café Ivoire elephant.">
-                </picture>
-                <figcaption>Stamped by hand.</figcaption>
-            </figure>
-            <figure class="g-polaroid reveal">
-                <picture>
-                    <source type="image/webp" sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/aara-carnet-fidelite-800.webp 800w, /images/gallery/events/aara-carnet-fidelite-1600.webp 1600w">
-                    <img sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/aara-carnet-fidelite-800.jpg 800w, /images/gallery/events/aara-carnet-fidelite-1600.jpg 1600w"
-                        src="/images/gallery/events/aara-carnet-fidelite-800.jpg" loading="lazy"
-                        alt="Café Ivoire “Carnet de Fidélité” loyalty cards standing in a wooden holder.">
-                </picture>
-                <figcaption>Carnet de fidélité.</figcaption>
-            </figure>
-            <figure class="g-polaroid reveal">
-                <picture>
-                    <source type="image/webp" sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/krog-beignets-box-800.webp 800w, /images/gallery/events/krog-beignets-box-1600.webp 1600w">
-                    <img sizes="(max-width: 768px) 50vw, 260px"
-                        srcset="/images/gallery/events/krog-beignets-box-800.jpg 800w, /images/gallery/events/krog-beignets-box-1600.jpg 1600w"
-                        src="/images/gallery/events/krog-beignets-box-800.jpg" loading="lazy"
-                        alt="Two sugared beignets in an open kraft box stamped with the Café Ivoire elephant.">
-                </picture>
-                <figcaption>Fresh from the fryer.</figcaption>
-            </figure>
-        </div>
-    </section>
-
-    <!-- Editorial Grid — Act II -->
-    <div class="g-editorial">
-
-        <figure class="g-photo portrait reveal">
-            <img src="/images/gallery/sessions/session-04.jpg" alt="Before the first pour.">
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/krog-matcha-bar-mat-800.webp 800w, /images/gallery/events/krog-matcha-bar-mat-988.webp 988w">
-                <img sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/krog-matcha-bar-mat-800.jpg 800w, /images/gallery/events/krog-matcha-bar-mat-988.jpg 988w"
-                    src="/images/gallery/events/krog-matcha-bar-mat-988.jpg" loading="lazy"
-                    alt="A gloved hand sets an iced matcha down on a copper bar mat.">
-            </picture>
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/books-iced-coffee-night-800.webp 800w, /images/gallery/events/books-iced-coffee-night-1600.webp 1600w">
-                <img sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/books-iced-coffee-night-800.jpg 800w, /images/gallery/events/books-iced-coffee-night-1600.jpg 1600w"
-                    src="/images/gallery/events/books-iced-coffee-night-1600.jpg" loading="lazy"
-                    alt="An iced coffee with the elephant sticker on a wet wooden counter at night.">
-            </picture>
-        </figure>
-
-        <figure class="g-photo g-span-3 reveal">
-            <picture>
-                <source type="image/webp" sizes="100vw"
-                    srcset="/images/gallery/events/krog-table-matcha-boxes-800.webp 800w, /images/gallery/events/krog-table-matcha-boxes-1600.webp 1600w">
-                <img sizes="100vw"
-                    srcset="/images/gallery/events/krog-table-matcha-boxes-800.jpg 800w, /images/gallery/events/krog-table-matcha-boxes-1600.jpg 1600w"
-                    src="/images/gallery/events/krog-table-matcha-boxes-1600.jpg" loading="lazy" style="object-position: center 85%;"
-                    alt="Two iced matchas and a stamped kraft box beside a leather handbag on a sunny café table.">
-            </picture>
-        </figure>
-
-        <figure class="g-photo portrait reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/books-matcha-bar-mat-800.webp 800w, /images/gallery/events/books-matcha-bar-mat-1600.webp 1600w">
-                <img sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/books-matcha-bar-mat-800.jpg 800w, /images/gallery/events/books-matcha-bar-mat-1600.jpg 1600w"
-                    src="/images/gallery/events/books-matcha-bar-mat-1600.jpg" loading="lazy"
-                    alt="An iced matcha latte with the elephant sticker on a rubber bar mat.">
-            </picture>
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/beltline-cup-tower-800.webp 800w, /images/gallery/events/beltline-cup-tower-886.webp 886w">
-                <img sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/beltline-cup-tower-800.jpg 800w, /images/gallery/events/beltline-cup-tower-886.jpg 886w"
-                    src="/images/gallery/events/beltline-cup-tower-886.jpg" loading="lazy"
-                    alt="A tall stack of clear cups with the Café Ivoire elephant sticker, held in a black rack.">
-            </picture>
-        </figure>
-        <figure class="g-photo portrait reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/krog-latte-brick-800.webp 800w, /images/gallery/events/krog-latte-brick-1600.webp 1600w">
-                <img sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/krog-latte-brick-800.jpg 800w, /images/gallery/events/krog-latte-brick-1600.jpg 1600w"
-                    src="/images/gallery/events/krog-latte-brick-1600.jpg" loading="lazy"
-                    alt="An iced latte with a cream float on a sunlit brick ledge.">
-            </picture>
-        </figure>
-
-        <figure class="g-photo portrait reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/books-cart-medallion-800.webp 800w, /images/gallery/events/books-cart-medallion-1600.webp 1600w">
-                <img sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
-                    srcset="/images/gallery/events/books-cart-medallion-800.jpg 800w, /images/gallery/events/books-cart-medallion-1600.jpg 1600w"
-                    src="/images/gallery/events/books-cart-medallion-1600.jpg" loading="lazy"
-                    alt="The carved wooden “Café Ivoire, From ABJ to ATL” elephant medallion on the cart.">
-            </picture>
-        </figure>
-        <figure class="g-photo g-span-2 reveal">
-            <picture>
-                <source type="image/webp" sizes="(max-width: 480px) 100vw, 67vw"
-                    srcset="/images/gallery/events/aara-foam-pour-800.webp 800w, /images/gallery/events/aara-foam-pour-1600.webp 1600w">
-                <img style="aspect-ratio:3/2; object-position: center 55%;" sizes="(max-width: 480px) 100vw, 67vw"
-                    srcset="/images/gallery/events/aara-foam-pour-800.jpg 800w, /images/gallery/events/aara-foam-pour-1600.jpg 1600w"
-                    src="/images/gallery/events/aara-foam-pour-1600.jpg" loading="lazy"
-                    alt="Gloved hands pour cold foam from a jug onto an iced matcha beside the gold tap.">
-            </picture>
-        </figure>
-
-    </div>
-
-    <!-- Full-bleed closer -->
-    <div class="g-fullbleed">
-        <img src="/images/gallery/sessions/session-10.jpg" alt="Café Ivoire — the Beltline." style="object-position: center 40%;">
-    </div>
-
-    <!-- CTA -->
-    <section class="g-cta">
-        <h2 class="reveal">Ready to be in the next one?</h2>
-        <p class="reveal">Book your event and let us bring the moment to you.</p>
-        <a href="/book.html" class="cta-button reveal">Book Us</a>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="/">Home</a>
-                <a href="/menu.html">Menu</a>
-                <a href="/gallery.html">Gallery</a>
-                <a href="/pricing.html">Pricing</a>
-                <a href="/activations.html">Activations</a>
-                <a href="/residency.html">Residency</a>
-                <a href="/book.html">Book Us</a>
-            </div>
-            <div class="social-links">
-                <a href="https://instagram.com/cafe_ivoire" target="_blank">Instagram</a>
-                <a href="https://tiktok.com/@cafe_ivoire" target="_blank">TikTok</a>
-                <a href="https://beacons.ai/cafe_ivoire" target="_blank">Links</a>
-            </div>
-            <p class="footer-contact"><a href="tel:+14049812631">(404) 981-2631</a> · <a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></p>
-            <p>Café Ivoire — A space for stories, sipped slowly.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Nav
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks  = document.querySelector('.nav-links');
-        const nav       = document.getElementById('mainNav');
-
-        function openMenu() {
-            hamburger.classList.add('active');
-            navLinks.classList.add('active');
-            nav.classList.add('menu-open');
-        }
-        function closeMenu() {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            nav.classList.remove('menu-open');
-        }
-        hamburger.addEventListener('click', () => nav.classList.contains('menu-open') ? closeMenu() : openMenu());
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu();
-        });
-        navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMenu));
-
-        // Nav scroll
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.pageYOffset > 80);
-        }, { passive: true });
-
-        // Scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
-
+  </div>
+</footer>
+<script src="/site.js?v=2026" defer></script>
 </body>
 </html>

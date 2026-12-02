@@ -1,446 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu – Café Ivoire | Atlanta Coffee Catering</title>
-    <meta name="description"
-        content="Sahelian-inspired espresso, matcha, cold brew, beignets, and bissap. View our full coffee catering menu featuring plantain lattes, matcha, and signature drinks.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7" />
-    <style>
-        .menu-item-anchor {
-            display: block;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--terracotta);
-            margin-bottom: 0.5rem;
-            opacity: 0.8;
-        }
-
-        .menu-item-header {
-            display: flex;
-            align-items: baseline;
-            gap: 1rem;
-            margin-bottom: 0.85rem;
-            flex-wrap: wrap;
-        }
-
-        .menu-item-name {
-            font-family: 'Lora', serif;
-            font-size: 1.35rem;
-            color: var(--deep-brown);
-            flex: 1;
-            min-width: 0;
-        }
-
-        .menu-item-price {
-            font-size: 0.85rem;
-            color: var(--sage);
-            font-weight: 300;
-            letter-spacing: 0.04em;
-            white-space: nowrap;
-        }
-
-        .menu-item {
-            padding: 3.5rem 0 !important;
-            border-bottom: 1px solid rgba(212, 165, 116, 0.15) !important;
-            border: none;
-            background: transparent !important;
-            box-shadow: none !important;
-            border-bottom: 1px solid rgba(212, 165, 116, 0.15) !important;
-            transform: none !important;
-        }
-
-        .menu-item:last-child {
-            border-bottom: none !important;
-        }
-
-        .menu-item:hover {
-            transform: none !important;
-            box-shadow: none !important;
-        }
-
-        .menu-items {
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        .menu-section {
-            padding: 6rem 2rem;
-            background: var(--warm-cream);
-        }
-
-        .menu-section:nth-child(even) {
-            background: white;
-        }
-
-        .menu-section-title {
-            font-family: 'Lora', serif;
-            font-size: 2rem;
-            color: var(--deep-brown);
-            text-align: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .menu-section-note {
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--sage);
-            font-style: italic;
-            margin-bottom: 0;
-        }
-
-        .menu-hero {
-            padding: 11rem 2rem 7rem;
-            background: linear-gradient(165deg, #F5EFE6 0%, #E8DCC8 100%);
-            text-align: center;
-        }
-
-        .menu-hero h1 {
-            font-size: clamp(2rem, 6vw, 3.5rem);
-            margin-bottom: 1.5rem;
-        }
-
-        .menu-item-description {
-            font-size: 1rem;
-            color: var(--sage);
-            line-height: 1.8;
-        }
-
-        .menu-item-note {
-            font-size: 0.82rem;
-            color: var(--terracotta);
-            margin-top: 0.75rem;
-            font-style: italic;
-        }
-
-        .menu-addon-callout {
-            max-width: 680px;
-            margin: 0 auto 0;
-            padding: 1.25rem 1.75rem;
-            border: 1px solid rgba(212, 165, 116, 0.3);
-            background: rgba(212, 165, 116, 0.06);
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--terracotta);
-            letter-spacing: 0.04em;
-        }
-
-        .menu-addon-callout strong {
-            font-family: 'Lora', serif;
-            font-weight: 600;
-        }
-
-        .menu-cta {
-            padding: 8rem 2rem;
-            background: var(--charcoal);
-            color: var(--warm-cream);
-            text-align: center;
-        }
-
-        .menu-cta h2 {
-            font-family: 'Lora', serif;
-            font-size: 2rem;
-            color: var(--gold);
-            margin-bottom: 1.25rem;
-        }
-
-        .menu-cta > .story-content > p {
-            margin-bottom: 2.5rem;
-            font-size: 1.05rem;
-            color: rgba(245, 239, 230, 0.75);
-            max-width: 520px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.8;
-        }
-
-        .menu-cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 3rem;
-        }
-
-        .contact-info {
-            margin-top: 2.5rem;
-        }
-
-        .contact-info p {
-            margin: 0.5rem 0;
-            color: var(--sage);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .menu-section { padding: 5rem 1.5rem; }
-            .menu-hero    { padding: 8rem 1.5rem 5rem; }
-            .menu-cta     { padding: 6rem 1.5rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu · Café Ivoire</title>
+  <meta name="description" content="Doussou Banani, Matcha Mandé, Bissap Spritz, Doucement Cold Brew and Mama T&#x27;s Beignets. The Café Ivoire menu, built on house plantain syrup.">
+  <link rel="canonical" href="https://cafeivoire.co/menu.html">
+  <meta name="theme-color" content="#F4EEE3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Café Ivoire">
+  <meta property="og:title" content="Menu · Café Ivoire">
+  <meta property="og:description" content="Doussou Banani, Matcha Mandé, Bissap Spritz, Doucement Cold Brew and Mama T&#x27;s Beignets. The Café Ivoire menu, built on house plantain syrup.">
+  <meta property="og:url" content="https://cafeivoire.co/menu.html">
+  <meta property="og:image" content="https://cafeivoire.co/brand/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/brand/icons/icon-512.png">
+  <link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ALTNadrey-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="/style.css?v=2026">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4P3YVY3S8E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4P3YVY3S8E');
+  </script>
 </head>
-
 <body>
-
-    <!-- Navigation -->
-    <nav class="main-nav" id="mainNav">
-        <div class="nav-container">
-            <a href="/" class="logo-link">café ivoire</a>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/menu.html">Menu</a></li>
-                <li><a href="/gallery.html">Gallery</a></li>
-                <li><a href="/pricing.html">Pricing</a></li>
-                <li><a href="/activations.html">Activations</a></li>
-                <li><a href="/residency.html">Residency</a></li>
-                <li><a href="/book.html">Book Us</a></li>
-            </ul>
-        </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Café Ivoire, home">
+      <span class="brand-lockup"><img src="/brand/logos/cafe-ivoire-horizontal-espresso.svg" alt="Café Ivoire" width="1428" height="317"></span>
+      <span class="brand-mark"><img src="/brand/logos/cafe-ivoire-elephant-espresso.svg" alt="Café Ivoire" width="665" height="518"></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/menu.html" aria-current="page">Menu</a>
+      <a href="/gatherings.html">Gatherings</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/gallery.html">Gallery</a>
+      <a href="/book.html" class="nav-inquire">Inquire</a>
     </nav>
+  </div>
+</header>
+<main id="main">
 
-    <!-- Hero -->
-    <section class="menu-hero">
-        <h1 class="hero-enter" style="animation-delay:200ms">Menu — Café Ivoire</h1>
-        <p class="menu-subtitle hero-enter" style="animation-delay:500ms">Sahelian-inspired espresso, matcha, cold brew, and soft comforts.<br>Crafted with plantain, heritage, and intention.</p>
-    </section>
+<section class="page-head with-rule">
+  <div class="wrap">
+    <span class="eyebrow rise rise-1">Menu</span>
+    <h1 class="rise rise-2">Short, Sahelian, built on plantain.</h1>
+    <p class="lede rise rise-3">House plantain syrup, Portrait Coffee cold brew and ceremonial matcha. Oat milk is the default. Whole milk costs nothing extra.</p>
+  </div>
+</section>
 
-    <!-- Café -->
-    <section class="menu-section">
-        <div class="story-content">
-            <h2 class="menu-section-title reveal">Café</h2>
-            <p class="menu-section-note reveal">Hot or Iced &nbsp;·&nbsp; Add a flavor for +$0.50</p>
+<section class="section" aria-labelledby="cafe-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="cafe-h">Café</h2>
+      <p class="muted">Hot or iced. Espresso drinks pour from the espresso cart.</p>
+    </div>
+    <div class="index">
+      <div class="index-row reveal">
+        <span class="idx">A1</span>
+        <h3>Doussou Banani</h3>
+        <div>
+          <div class="name-line"><p>A creamy plantain latte, after alloco. House plantain syrup and a double shot of espresso.</p><span class="price num">$7.50</span></div>
+          
         </div>
-        <div class="menu-items" style="margin-top:3rem">
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">espresso · plantain · nostalgia</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">A1 · Doussou Banani</h3>
-                    <span class="menu-item-price">$7.50</span>
-                </div>
-                <p class="menu-item-description">
-                    A creamy plantain latte inspired by Alloco, an Ivorian staple — made with house plantain syrup and smooth espresso.
-                </p>
-            </div>
-
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">espresso · velvety · classic</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">A2 · Latte</h3>
-                    <span class="menu-item-price">$6.25</span>
-                </div>
-                <p class="menu-item-description">
-                    Rich, aromatic espresso blended with velvety steamed milk, topped with a delicate layer of frothy foam.
-                </p>
-            </div>
-
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">espresso · bold · smooth</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">A3 · Americano</h3>
-                    <span class="menu-item-price">$5.25</span>
-                </div>
-                <p class="menu-item-description">
-                    A robust shot of espresso blended with water — smooth, clean, and satisfying.
-                </p>
-            </div>
-
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">cold brew · slow · smooth</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">A4 · Doucement Cold Brew</h3>
-                    <span class="menu-item-price">$5.00</span>
-                </div>
-                <p class="menu-item-description">
-                    Doucement, doucement. Slow-steeped overnight and poured over ice. Smooth, low-acid, and in no hurry.
-                </p>
-                <p class="menu-item-note">Iced only · 12oz</p>
-            </div>
-
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">cold brew · oat · plantain</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">A5 · Cold Brew Latte</h3>
-                    <span class="menu-item-price">$6.50</span>
-                </div>
-                <p class="menu-item-description">
-                    Our cold brew with oat milk and Banane Douce. Soft, sweet, and easy to keep sipping.
-                </p>
-                <p class="menu-item-note">Iced only · 12oz</p>
-            </div>
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">A2</span>
+        <h3>Latte</h3>
+        <div>
+          <div class="name-line"><p>Espresso and steamed milk with a thin cap of foam.</p><span class="price num">$6.25</span></div>
+          
         </div>
-
-        <div class="menu-addon-callout reveal" style="margin-top:3rem">
-            <strong>Add Plantain Cold Foam</strong> &nbsp;·&nbsp; +$2
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">A3</span>
+        <h3>Americano</h3>
+        <div>
+          <div class="name-line"><p>Espresso and hot water. Clean and simple.</p><span class="price num">$5.25</span></div>
+          
         </div>
-    </section>
-
-    <!-- Matcha -->
-    <section class="menu-section">
-        <div class="story-content">
-            <h2 class="menu-section-title reveal">Matcha</h2>
-            <p class="menu-section-note reveal">Hot or Iced &nbsp;·&nbsp; Add a flavor for +$0.50</p>
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">A4</span>
+        <h3>Doucement Cold Brew</h3>
+        <div>
+          <div class="name-line"><p>Doucement, doucement. Steeped overnight, poured over ice, in no hurry.</p><span class="price num">$5.00</span></div>
+          <p class="small">12 oz, iced only</p>
         </div>
-        <div class="menu-items" style="margin-top:3rem">
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">matcha · nutty · tropical</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">B1 · Matcha Mandé</h3>
-                    <span class="menu-item-price">$7.25</span>
-                </div>
-                <p class="menu-item-description">
-                    Matcha meets Mandé flavors — subtle nuttiness with a hint of tropical plantain sweetness.
-                </p>
-            </div>
-
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">matcha · pure · clean</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">B2 · La Minimaliste</h3>
-                    <span class="menu-item-price">$5.00</span>
-                </div>
-                <p class="menu-item-description">
-                    Pure matcha, lightly sweetened. Clean and elegant. Nothing extra.
-                </p>
-            </div>
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">A5</span>
+        <h3>Cold Brew Latte</h3>
+        <div>
+          <div class="name-line"><p>Our cold brew with oat milk and Banane Douce. Soft, sweet, easy to keep sipping.</p><span class="price num">$6.50</span></div>
+          <p class="small">12 oz, iced only</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <div class="menu-addon-callout reveal" style="margin-top:3rem">
-            <strong>Add Plantain Cold Foam</strong> &nbsp;·&nbsp; +$2
+<section class="section rule-top" aria-labelledby="matcha-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="matcha-h">Matcha</h2>
+      <p class="muted">Hot or iced.</p>
+    </div>
+    <div class="index">
+      <div class="index-row reveal">
+        <span class="idx">B1</span>
+        <h3>Matcha Mandé</h3>
+        <div>
+          <div class="name-line"><p>Ceremonial matcha with plantain sweetness underneath. A little nutty, a little tropical.</p><span class="price num">$7.25</span></div>
+          
         </div>
-    </section>
-
-    <!-- Doumini -->
-    <section class="menu-section">
-        <div class="story-content">
-            <h2 class="menu-section-title reveal">Doumini</h2>
-            <p class="menu-section-note reveal">Small bites. Big comfort.</p>
+      </div>
+      <div class="index-row reveal">
+        <span class="idx">B2</span>
+        <h3>La Minimaliste</h3>
+        <div>
+          <div class="name-line"><p>Matcha, lightly sweetened. Nothing extra.</p><span class="price num">$5.00</span></div>
+          
         </div>
-        <div class="menu-items" style="margin-top:3rem">
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">baked · soft · powdered sugar</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">C1 · Mama T's Beignets</h3>
-                    <span class="menu-item-price">$3.50 &nbsp;·&nbsp; 3 for $10</span>
-                </div>
-                <p class="menu-item-description">
-                    Comfy bites of heaven dusted with sucre. Soft, warm, cloudlike — just like our aunties made.
-                </p>
-            </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top" aria-labelledby="sans-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="sans-h">Sans caféine</h2>
+    </div>
+    <div class="index">
+      <div class="index-row reveal">
+        <span class="idx">C1</span>
+        <h3>Bissap Spritz</h3>
+        <div>
+          <div class="name-line"><p>Hibiscus, citrus and bubbles. Deep red and caffeine free.</p><span class="price num">$6.00</span></div>
+          
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Sans-Caffeine -->
-    <section class="menu-section">
-        <div class="story-content">
-            <h2 class="menu-section-title reveal">Sans-Caffeine</h2>
+<section class="section rule-top" aria-labelledby="doumini-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="doumini-h">Doumini</h2>
+      <p class="muted">Small bites.</p>
+    </div>
+    <div class="index">
+      <div class="index-row reveal">
+        <span class="idx">D1</span>
+        <h3>Mama T's Beignets</h3>
+        <div>
+          <div class="name-line"><p>Fried fresh and served warm, with powdered sugar or cinnamon sugar. Honey if you ask.</p><span class="price num">$3.50 &nbsp;·&nbsp; 3 for $10</span></div>
+          
         </div>
-        <div class="menu-items" style="margin-top:3rem">
-            <div class="menu-item reveal">
-                <span class="menu-item-anchor">caffeine-free · hibiscus · vibrant</span>
-                <div class="menu-item-header">
-                    <h3 class="menu-item-name">D1 · Bissap Spritz</h3>
-                    <span class="menu-item-price">$6.00</span>
-                </div>
-                <p class="menu-item-description">
-                    Deep red hibiscus, kissed with citrus and sparkle. Vibrant, refreshing, and caffeine-free.
-                </p>
-            </div>
-        </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- CTA -->
-    <section class="menu-cta">
-        <div class="story-content">
-            <h2 class="reveal">Event Catering</h2>
-            <p class="reveal">Bring Sahelian comfort to your gathering — espresso, matcha, cold brew, Mama T's Beignets, and Bissap Spritz for your crew.</p>
-            <div class="menu-cta-buttons reveal">
-                <a href="/pricing.html" class="cta-button">View Pricing</a>
-                <a href="/book.html" class="cta-button secondary">Book Us</a>
-            </div>
-            <div class="contact-info reveal">
-                <p>cafeivoireofficial@gmail.com</p>
-                <p><a href="tel:+14049812631">(404) 981-2631</a></p>
-            </div>
-        </div>
-    </section>
+<section class="section rule-top" aria-labelledby="addons-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="addons-h">Add to anything</h2>
+    </div>
+    <div>
+      <dl class="dl">
+        <div><dt>Alloco Cloud, our plantain cold foam</dt><dd>+$2.00</dd></div>
+        <div><dt>Flavor syrup</dt><dd>+$0.50</dd></div>
+      </dl>
+      <p class="menu-note">Prices are for pop-ups and pickup. At a gathering, one drink per guest is part of the booking. <a href="/pricing.html">See pricing</a>.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="/">Home</a>
-                <a href="/menu.html">Menu</a>
-                <a href="/gallery.html">Gallery</a>
-                <a href="/pricing.html">Pricing</a>
-                <a href="/activations.html">Activations</a>
-                <a href="/residency.html">Residency</a>
-                <a href="/book.html">Book Us</a>
-            </div>
-            <div class="social-links">
-                <a href="https://instagram.com/cafe_ivoire" target="_blank">Instagram</a>
-                <a href="https://tiktok.com/@cafe_ivoire" target="_blank">TikTok</a>
-                <a href="https://beacons.ai/cafe_ivoire" target="_blank">Links</a>
-            </div>
-            <p class="footer-contact"><a href="tel:+14049812631">(404) 981-2631</a> · <a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></p>
-            <p>Café Ivoire — A space for stories, sipped slowly.</p>
-        </div>
-    </footer>
+<section class="section rule-top invite">
+  <div class="wrap">
+    <h2>Bring the menu to your gathering.</h2>
+    <p class="lede">Pick up to three signature drinks. We bring the cart, the syrups, the milk and the cups.</p>
+    <a class="link link--accent" href="/book.html?type=private-event">Inquire</a>
+    <p class="meta"><a href="tel:+14049812631">(404) 981-2631</a> &nbsp;·&nbsp; <a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></p>
+  </div>
+</section>
 
-    <script>
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks  = document.querySelector('.nav-links');
-        const nav       = document.getElementById('mainNav');
-
-        function openMenu() {
-            hamburger.classList.add('active');
-            navLinks.classList.add('active');
-            nav.classList.add('menu-open');
-        }
-        function closeMenu() {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            nav.classList.remove('menu-open');
-        }
-
-        hamburger.addEventListener('click', () => {
-            nav.classList.contains('menu-open') ? closeMenu() : openMenu();
-        });
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu();
-        });
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
-
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.pageYOffset > 60);
-        }, { passive: true });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
-
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-lockup">
+        <img src="/brand/logos/cafe-ivoire-stacked-caps-ivory.svg" alt="Café Ivoire" width="1301" height="718">
+        <p>A mobile café from the Sahel, poured in the South. Smyrna, Georgia, serving greater Atlanta.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Pages</span>
+        <ul>
+          <li><a href="/menu.html">Menu</a></li>
+          <li><a href="/gatherings.html">Gatherings</a></li>
+          <li><a href="/pricing.html">Pricing</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li><a href="/book.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Contact</span>
+        <ul>
+          <li><a href="tel:+14049812631">(404) 981-2631</a></li>
+          <li><a href="mailto:cafeivoireofficial@gmail.com">cafeivoireofficial@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Follow</span>
+        <ul>
+          <li><a href="https://instagram.com/cafe_ivoire" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://tiktok.com/@cafe_ivoire" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://beacons.ai/cafe_ivoire" target="_blank" rel="noopener">Links</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Cafe Ivoire LLC</span>
+      <span>From ABJ to ATL</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js?v=2026" defer></script>
 </body>
 </html>

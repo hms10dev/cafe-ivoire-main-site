@@ -1,0 +1,24 @@
+/* Café Ivoire 2026 tokens. Source: Café Ivoire Brand Kit (Oct 2026). */
+@font-face {
+  font-family: "ALT Nadrey";
+  src: url("/fonts/ALTNadrey-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+:root {
+  --ivory: #F4EEE3;      /* page ground */
+  --sand: #E9E1D2;       /* quiet panels */
+  --espresso: #2A1D15;   /* text, logos */
+  --muted: #4A3A2E;      /* secondary text */
+  --hairline: #D4C8B4;   /* dividers */
+  --savanna: #A94C25;    /* signature accent, one moment per screen */
+  --forest: #2E4A3B;     /* second accent */
+  --font-display: "ALT Nadrey", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-overlay: 0 12px 32px rgba(42, 29, 21, 0.14); /* menus/dialogs only */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ivory: #1C140F; --sand: #2A1D15; --espresso: #F4EEE3; --muted: #D4C8B4;
+    --hairline: #4A3A2E; --savanna: #D9824F; --forest: #8FB39E;
+  }
+}
