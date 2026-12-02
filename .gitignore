@@ -1,0 +1,4 @@
+.DS_Store
+*.otf
+.gstack/
+.claude/worktrees/
