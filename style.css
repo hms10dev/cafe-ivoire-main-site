@@ -316,9 +316,9 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.65rem; }
   grid-auto-flow: dense;
   gap: 1.5rem 1.25rem;
 }
-.gallery .photo { aspect-ratio: 4 / 5; }
+.gallery .photo { aspect-ratio: 3 / 4; }
 .gallery .is-wide { grid-column: span 2; }
-.gallery .is-wide .photo { aspect-ratio: 16 / 10; }
+.gallery .is-wide .photo { aspect-ratio: 3 / 2; }
 .gallery .is-square .photo { aspect-ratio: 1; }
 .gallery .is-tall .photo { aspect-ratio: 2 / 3; }
 @media (max-width: 720px) {
